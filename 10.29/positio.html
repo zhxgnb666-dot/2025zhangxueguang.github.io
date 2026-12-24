@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李兵大王666</title>
+    <style>
+        body {
+            padding: 50px;
+            font-family: sans-serif;
+        }
+        h1 {
+            margin-bottom: 30px;
+        }
+        h2 {
+            margin-top: 40px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-left: 5px solid #333;
+            padding-left: 10px;
+        }
+
+        article.absolute-demo {
+            width: 300px;
+            height: 200px;
+            border: solid 6px blueviolet;
+            margin: 20px 0;
+            position: relative;
+        }
+        article.absolute-demo div {
+            font-size: 25px;
+            background: #f2a67d;
+            padding: 10px;
+            position: absolute;
+            top: 0;
+        }
+
+        main {
+            width: 200px;
+            height: 200px;
+            background: #1abc9c;
+            position: relative;
+            margin: 20px 0;
+        }
+        main div {
+            box-sizing: border-box;
+            width: 200px;
+            height: 200px;
+            background-color: #f1c40f;
+            background-clip: content-box;
+            border: solid 1px #333;
+            color: white;
+            font-size: 2em;
+            position: absolute;
+            left: 100%;
+        }
+
+        article.relative-demo {
+            width: 400px;
+            height: 200px;
+            border: solid 10px blueviolet;
+            font-size: 14px;
+            padding: 30px;
+            margin: 20px 0;
+            background-color: #f9f9f9;
+        }
+        article.relative-demo img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            position: relative;
+            top: -20px;
+            vertical-align: middle;
+        }
+
+        article.ref-demo {
+            width: 400px;
+            height: 100px;
+            border: solid 6px blueviolet;
+            position: relative;
+            margin: 20px 0;
+        }
+        article.ref-demo div {
+            font-size: 25px;
+            background: #f2a67d;
+            padding: 10px;
+            position: absolute;
+            top: 0;
+            left: 0px;
+        }
+
+        article.default-demo {
+            width: 400px;
+            height: 100px;
+            border: solid 6px blueviolet;
+            position: relative;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        article.default-demo div {
+            background: #f2a67d;
+            padding: 5px;
+            position: absolute;
+            top: 50px;
+            left: 50px;
+        }
+
+        article.z-demo {
+            width: 200px;
+            height: 200px;
+            border: solid 6px blueviolet;
+            position: relative;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        article.z-demo div {
+            width: 150px;
+            height: 150px;
+            position: absolute;
+        }
+        article.z-demo div:nth-of-type(1) {
+            background: red;
+            left: 0;
+            z-index: 2;
+        }
+        article.z-demo div:nth-of-type(2) {
+            background: green;
+            left: 30px;
+            top: 30px;
+        }
+        article.z-demo:hover div:nth-of-type(2) {
+            z-index: 3;
+        }
+
+        main.cart-demo article {
+            width: 150px;
+            position: relative;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+            margin: 20px 0;
+        }
+        main.cart-demo article div {
+            box-sizing: border-box;
+            height: 50px;
+            line-height: 3.5em;
+            border: solid 2px blueviolet;
+            text-align: center;
+            background: white;
+        }
+        main.cart-demo article div:nth-of-type(1) {
+            position: relative;
+            z-index: 2;
+        }
+        main.cart-demo article div:nth-of-type(2) {
+            display: none;
+            position: absolute;
+            top: 48px;
+            right: 0;
+            z-index: 0;
+            width: 300px;
+        }
+        main.cart-demo article:hover div:nth-of-type(1) {
+            border-bottom: none;
+        }
+        main.cart-demo article:hover div:nth-of-type(2) {
+            display: block;
+        }
+
+        article.link-demo {
+            width: 300px;
+            height: 150px;
+            border: solid 6px blueviolet;
+            position: relative;
+            margin: 20px 0;
+        }
+        article.link-demo a {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 20px;
+            color: blue;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>李兵大王666</h1>
+
+    <h2>1. 绝对定位</h2>
+    <article class="absolute-demo">
+        <div>houduren.com</div>
+    </article>
+
+    <h2>2. 百分比偏移</h2>
+    <main>
+        <div>hdcms.com</div>
+    </main>
+
+    <h2>3. 相对定位</h2>
+    <article class="relative-demo">
+        <img src="https://tse2-mm.cn.bing.net/th/id/OIP-C.mWFKsDfll7q5oIeuAVAakQHaEK?w=296&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="图标">
+        后盾人自2010年创立至今，免费发布了大量高质量视频教程，视频在优酷、土豆、酷六等视频网站均有收录，很多技术爱好者受益其中。除了免费视频外，后盾人还为大家提供了面授班、远程班、公益公开课、VIP系列课程等众多形式的学习途径。
+    </article>
+
+    <h2>4. 绝对定位与参照元素</h2>
+    <article class="ref-demo">
+        <div>houdunren.com</div>
+    </article>
+
+    <h2>5. 默认位置</h2>
+    <article class="default-demo">
+        <div>不要偷看我的奶龙</div>
+    </article>
+
+    <h2>6. 纵向重叠与层级改变</h2>
+    <article class="z-demo">
+        <div></div>
+        <div></div>
+    </article>
+
+    <h2>7. 购物车</h2>
+    <main class="cart-demo">
+        <article>
+            <div>我的购物车</div>
+            <div>购物车中暂无产品</div>
+        </article>
+    </main>
+
+    <h2>8. 链接跳转</h2>
+    <article class="link-demo">
+        <a href="https://v.douyin.com/Qzrgm__Om2Q/" target="_blank">点击看奶龙头像</a>
+    </article>
+</body>
+</html>

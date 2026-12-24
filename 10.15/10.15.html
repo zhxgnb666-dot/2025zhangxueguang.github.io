@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>文本控制与盒子模型练习</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+            font-family: "Microsoft YaHei", sans-serif;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        h1.page-title {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            font-size: 2.2rem;
+        }
+
+        h2 {
+            margin-top: 26px;
+            padding-left: 8px;
+            border-left: 4px solid #3498db;
+            font-size: 17px;
+            text-shadow: 1px 1px 2px #a0b8cf;
+        }
+
+        section {
+            margin-bottom: 24px;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        .demo1 span {
+            font-weight: bold;
+        }
+        .demo1 strong {
+            font-weight: normal;
+        }
+
+        .demo2 article {
+            font-size: 20px;
+        }
+        .demo2 span {
+            font-size: 5em;
+            color: rgb(38, 149, 162);
+        }
+
+        .demo3 .lh-number {
+            line-height: 2;
+            background: #e3f2fd;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+        .demo3 .lh-em {
+            line-height: 2em;
+            background: #fff3e0;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .demo4 span {
+            font-style: italic;
+        }
+        .demo4 em {
+            font-style: normal;
+        }
+
+        .demo5 span {
+            font: bold italic 20px/1.5 'Courier New', Courier, monospace;
+        }
+
+        .demo6 h1 {
+            color: #e74c3c;
+        }
+        .demo6 h2 {
+            text-transform: capitalize;
+            color: rgb(255, 0, 0);
+        }
+        .demo6 p {
+            color: rgba(38, 149, 162, .8);
+        }
+
+        .demo7 h2 {
+            white-space: pre;
+            width: 150px;
+            border: solid 1px #ddd;
+        }
+
+        .demo8 p {
+            font-variant: small-caps;
+        }
+        .demo8 div {
+            text-transform: uppercase;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2980b9;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        span.underline {
+            text-decoration: underline;
+        }
+        span.through {
+            text-decoration: line-through;
+        }
+        span.overline {
+            text-decoration: overline;
+        }
+
+        .ellipsis {
+            width: 250px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            border: 1px solid #999;
+            padding: 5px;
+        }
+
+        .multi-line-ellipsis {
+            width: 250px;
+            border: 1px solid #999;
+            padding: 5px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+
+        .indent {
+            text-indent: 2em;
+            line-height: 2em;
+        }
+
+        .align-center {
+            text-align: center;
+        }
+        .align-right {
+            text-align: right;
+        }
+
+        .vertical-demo span {
+            font-size: 14px;
+            background: #f0f0f0;
+            padding: 2px 6px;
+        }
+        .v-middle { vertical-align: middle; }
+        .v-super { vertical-align: super; }
+        .v-sub { vertical-align: sub; }
+
+        .spacing {
+            letter-spacing: 2px;
+            word-spacing: 10px;
+        }
+
+        .writing-mode {
+            height: 120px;
+            border: 1px solid #999;
+            padding: 10px;
+            writing-mode: vertical-rl;
+        }
+
+        .box-model-demo {
+            width: 300px;
+            border: 10px solid green;
+            padding: 20px;
+            margin: 20px;
+            background: #fafafa;
+        }
+
+        .content-box {
+            box-sizing: content-box;
+            width: 200px;
+            padding: 15px;
+            border: 5px solid #3498db;
+            background: #eaf4fb;
+        }
+
+        .border-box {
+            box-sizing: border-box;
+            width: 200px;
+            padding: 15px;
+            border: 5px solid #3498db;
+            background: #eaf4fb;
+        }
+
+        .outline-demo {
+            border: 1px solid #ccc;
+            outline: 3px dotted #e74c3c;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .display-block {
+            display: block;
+            background: #eee;
+            padding: 5px;
+        }
+        .display-inline {
+            display: inline;
+            background: #eee;
+            padding: 5px;
+        }
+        .display-inline-block {
+            display: inline-block;
+            background: #eee;
+            padding: 5px;
+            width: 120px;
+        }
+
+        .visibility-hidden {
+            visibility: hidden;
+        }
+
+        .overflow-auto {
+            width: 300px;
+            height: 80px;
+            overflow: auto;
+            border: 1px solid #999;
+            padding: 10px;
+        }
+
+        .table-demo {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+        .table-demo th, 
+        .table-demo td {
+            border: 1px solid #999;
+            padding: 8px 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="page-title">文本控制与盒子模型练习</h1>
+
+    <section class="demo1">
+        <h2>① 字重</h2>
+        <p>普通 span（加粗）：<span>houdunren.com</span></p>
+        <p>strong 标签（取消加粗）：<strong>hdcms.com</strong></p>
+    </section>
+    <hr>
+
+    <section class="demo2">
+        <h2>② 字号（相对单位）</h2>
+        <article>
+            父元素字号 20px，子元素 5em：<br>
+            <span>houdunren</span>
+        </article>
+    </section>
+    <hr>
+
+    <section class="demo3">
+        <h2>③ 行高</h2>
+        <div class="lh-number">
+            line-height: 2（无单位，按倍数算）<br>
+            第二行看看间距
+        </div>
+        <div class="lh-em">
+            line-height: 2em（根据当前字号计算）<br>
+            第二行看看间距
+        </div>
+    </section>
+    <hr>
+
+    <section class="demo4">
+        <h2>④ 斜体</h2>
+        <p>span 标签（变斜体）：<span>houndunren.com</span></p>
+        <p>em 标签（取消斜体）：<em>hdcms.com</em></p>
+    </section>
+    <hr>
+
+    <section class="demo5">
+        <h2>⑤ font 简写</h2>
+        <span>houdunre.com</span>
+    </section>
+    <hr>
+
+    <section class="demo6">
+        <h2>⑥ 颜色</h2>
+        <h1>十六进制颜色：#e74c3c</h1>
+        <h2>rgb 颜色：rgb(255, 0, 0) 与首字母大写</h2>
+        <p>rgba 颜色：rgba(38, 149, 162, .8) 带透明度</p>
+    </section>
+    <hr>
+
+    <section class="demo7">
+        <h2>⑦ 空白处理 (white-space: pre)</h2>
+        <h2>hou        dunren     .com</h2>
+    </section>
+    <hr>
+
+    <section class="demo8">
+        <h2>⑧ 大小写转换</h2>
+        <p>font-variant: small-caps；<span style="font-variant: small-caps;">houdunren.com</span></p>
+        <div>text-transform: uppercase；houdunren.com</div>
+    </section>
+    <hr>
+
+    <section>
+        <h2>⑨ 文本线条</h2>
+        <p><a href="">a 标签隐藏下划线</a></p>
+        <span class="underline">下划线 underline</span> | 
+        <span class="through">删除线 line-through</span> | 
+        <span class="overline">上划线 overline</span>
+    </section>
+    <hr>
+
+    <section>
+        <h2>⑩ 文本溢出 (text-overflow)</h2>
+        <p>单行省略：</p>
+        <div class="ellipsis">后盾人自2010年创立至今，免费发布了大量高质量视频教程，视频在优酷、土豆、酷六等视频网站均有收录。</div>
+        
+        <p>多行省略（只显示两行）：</p>
+        <div class="multi-line-ellipsis">后盾人自2010年创立至今，免费发布了大量高质量视频教程，视频在优酷、土豆、酷六等视频网站均有收录，很多技术爱好者受益其中。除了免费视频外，后盾人还为大家提供了面授班、远程班、公益公开课、VIP系列课程等众多形式的学习途径。</div>
+    </section>
+    <hr>
+
+    <section>
+        <h2>⑪ 段落控制</h2>
+        <p class="indent">文本缩进 (text-indent: 2em)：后盾人自2010年创立至今，免费发布了大量高质量视频教程，视频在优酷、土豆、酷六等视频网站均有收录，很多技术爱好者受益其中。</p>
+        <p class="align-center">水平对齐 (text-align: center)</p>
+        <p class="align-right">水平对齐 (text-align: right)</p>
+        
+        <p class="vertical-demo">
+            垂直对齐：
+            <span class="v-middle">middle</span>
+            <span class="v-super">super</span>
+            <span class="v-sub">sub</span>
+        </p>
+        
+        <p class="spacing">字符间隔 (letter-spacing & word-spacing)</p>
+        
+        <div class="writing-mode">排版模式 (writing-mode: vertical-rl)，文字垂直排列。</div>
+    </section>
+    <hr>
+
+    <section>
+        <h2>⑫ 表格文本溢出</h2>
+        <table class="table-demo">
+            <tr>
+                <th>Firstname</th>
+                <th>Lastname</th>
+            </tr>
+            <tr>
+                <td>后盾人自2010年创立至今，免费发布了大量高质量视频教程</td>
+                <td>Griffin</td>
+            </tr>
+        </table>
+        <p><b>注意：</b> 表格溢出需要设置 table-layout: fixed; 并在 td 上设置省略号。</p>
+    </section>
+    <hr>
+
+    <section>
+        <h2>⑬ 盒子模型基础</h2>
+        <div class="box-model-demo">
+            盒子模型：width 300px，border 10px，padding 20px，margin 20px。
+        </div>
+
+        <p>box-sizing 区别：</p>
+        <div class="content-box">content-box（总宽度会变大）</div>
+        <div class="border-box">border-box（总宽度固定 200px）</div>
+
+        <div class="outline-demo">轮廓线 outline（不占用布局空间）</div>
+    </section>
+    <hr>
+
+    <section>
+        <h2>⑭ 显示与隐藏</h2>
+        <p>display 属性：</p>
+        <div class="display-block">block</div>
+        <span class="display-inline">inline</span>
+        <span class="display-inline-block">inline-block</span>
+
+        <p style="margin-top: 10px;">visibility 属性：</p>
+        <div class="display-block">可见的元素</div>
+        <div class="display-block visibility-hidden">不可见的元素（隐藏但保留位置）</div>
+    </section>
+    <hr>
+
+    <section>
+        <h2>⑮ 溢出控制 overflow</h2>
+        <div class="overflow-auto">
+            溢出控制 overflow: auto。这里放一段比较长的文字，让内容超过固定的高度，超出后会出现滚动条。这里放一段比较长的文字，让内容超过固定的高度，超出后会出现滚动条。这里放一段比较长的文字，让内容超过固定的高度，超出后会出现滚动条。
+        </div>
+    </section>
+
+</body>
+</html>

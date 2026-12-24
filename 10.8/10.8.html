@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第四次作业</title>
+    <link rel="stylesheet" href="10-08-css.css" type="text/css" />
+    <style>
+      * {
+        text-decoration: none;
+        color: #0088ff;
+      }
+      h1,
+      h2 {
+        color: red;
+      }
+      h1,
+      h3 {
+        background: pink;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .help-block {
+        background: green;
+      }
+      span.help-block {
+        font-size: 12px;
+        color: #aaa;
+        background: none;
+      }
+      #container {
+        background: purple;
+      }
+      main article h2,
+      main h1 {
+        color: green;
+      }
+      main article > h2 {
+        color: orange;
+      }
+      main article + h2 {
+        color: #8e44ad;
+      }
+      main article ~ * {
+        letter-spacing: 1px;
+      }
+      h1[class] {
+        color: red;
+      }
+      h1[class][id] {
+        color: #c0392b;
+      }
+      a[href="https://www.houdunren.com"] {
+        color: green;
+      }
+      h2[name^="hdcms"] {
+        color: red;
+      }
+      h2[name$="com"] {
+        color: #16a085;
+      }
+      h2[name*="houdunren"] {
+        color: #8e44ad;
+      }
+      a:hover {
+        color: blue;
+      }
+      input:focus {
+        background: green;
+      }
+      input:disabled {
+        background: #dddddd;
+      }
+      input:checked + label {
+        color: green;
+      }
+      input:required {
+        border: solid 2px blue;
+      }
+      :empty {
+        border: solid 2px red;
+        height: 10px;
+        margin: 5px 0;
+      }
+      article span:first-child {
+        color: red;
+      }
+      article span:first-of-type {
+        color: red;
+      }
+      article span:last-child {
+        color: red;
+      }
+      article span:last-of-type {
+        color: red;
+      }
+      article span:only-child {
+        color: red;
+      }
+      article span:only-of-type {
+        color: red;
+      }
+      article span:nth-child(2) {
+        color: red;
+      }
+      article span:nth-of-type(2) {
+        color: red;
+      }
+      table tr > td:nth-child(2n+1) {
+        background: green;
+        color: white;
+      }
+      ul li:not(:nth-child(1)) {
+        background: red;
+      }
+      p.first-line::first-line {
+        font-size: 20px;
+        color: red;
+      }
+      p.first-letter::first-letter {
+        font-size: 30px;
+        color: red;
+      }
+      span.before-after::before {
+        content: '⇰';
+        color: red;
+      }
+      span.before-after::after {
+        content: '⟲';
+        color: green;
+      }
+      .sp-class { color: #2980b9; }
+      #sp-id    { color: #e74c3c; }
+      .sp2      { color: #95a5a6; }
+      p.sp2     { color: #27ae60; font-weight: bold; }
+      #sp4      { color: #2980b9; }
+      .sp4      { color: #8e44ad !important; }
+    </style>
+  </head>
+  <body>
+    <h1 style="color: yellow;">内联样式：houdunren.com</h1>
+    <hr />
+    <div>
+      <h1>穿越火线</h1>
+      <h2>火影忍者</h2>
+      <h3>原神启动</h3>
+    </div>
+    <hr />
+    <div>
+      <h1 class="text-center">houdunren.com</h1>
+      <h2 class="text-center">hdcms.com</h2>
+      <span class="help-block">感谢访问后盾人</span>
+    </div>
+    <hr />
+    <div>
+      <h1 id="container">houdunren.com</h1>
+    </div>
+    <hr />
+    <main>
+      <article>
+        <h2 name="houdunren">houdunren.com</h2>
+        <aside>
+          <h2>houdunwang.com</h2>
+        </aside>
+      </article>
+      <h2 name="hdcms.com">hdcms.com</h2>
+      <h1>后盾人</h1>
+    </main>
+    <hr />
+    <h1 class="container">houdunren.com</h1>
+    <h1 class="container" id>houdunren.com</h1>
+    <a href="https://www.houdunren.com">后盾人</a>
+    <a href="">HDCMS</a>
+    <h2 name="houdunren">houdunren.com</h2>
+    <h2 name="hdcms.com">hdcms.com</h2>
+    <h2 name="houdunren.com">hdcms.com</h2>
+    <h2 name="houdunren web">hdcms.com</h2>
+    <hr />
+    <a href="https://www.houdunren.com">后盾人</a>
+    <input type="text" />
+    <p></p>
+    <p> </p>
+    <hr />
+    <article>
+      <span>houdunren.com</span>
+      <aside>
+        <span>houdunwang.com</span>
+        <span>hdcms.com</span>
+      </aside>
+    </article>
+    <article>
+      <span>houdunren.com</span>
+      <aside>
+        <strong>hdcms.com</strong>
+        <span>houdunwang.com</span>
+      </aside>
+    </article>
+    <hr />
+    <table border="1">
+      <tr>
+        <td>houdunren.com</td>
+        <td>hdcms.com</td>
+        <td>后盾人</td>
+        <td>houdunwang.com</td>
+        <td>hdcms</td>
+      </tr>
+    </table>
+    <ul>
+      <li>houdunren.com</li>
+      <li>hdcms.com</li>
+      <li>后盾人</li>
+    </ul>
+    <hr />
+    <input type="text" disabled />
+    <input type="text" name="info" />
+    <input type="radio" name="sex" checked id="boy" />
+    <label for="boy">男</label>
+    <input type="text" name="title" required />
+    <hr />
+    <p class="first-line">后盾人不断更新视频教程</p>
+    <p class="first-letter">后盾人不断更新视频教程</p>
+    <span class="before-after">后盾人</span>
+    <hr />
+    <p id="sp-id" class="sp-class">① ID 胜出</p>
+    <p class="sp2">② p.sp2 胜出</p>
+    <p id="sp4" class="sp4">③ !important 胜出</p>
+  </body>
+</html>

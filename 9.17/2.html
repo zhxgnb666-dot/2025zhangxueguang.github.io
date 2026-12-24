@@ -1,0 +1,68 @@
+<input type="button">
+<input type="checkbox">
+<input type="color">
+<input type="date">
+<input type="datetime-local">
+<input type="email">
+<input type="file">
+<input type="hidden">
+<input type="image">
+<br /><input type="month">
+<input type="number">
+<input type="password">
+<input type="radio">
+<input type="range">
+<input type="reset">
+<input type="search">
+<input type="submit">
+<input type="tel">
+<input type="text">
+<input type="time">
+<input type="url">
+<input type="week">
+<br>
+<form action="/action_age.php">
+    <label for="fname">名字：</label>
+    <input type="text" id="fname" name="fname"><br><br>
+    <label for="lname">姓氏：</label>
+    <input type="text" id="lname" name="lname"><br><br>
+    <input type="submit" value="提交">
+</form>
+<br>
+<input type="file" capture="camera" accept="image/*"/>
+<br>
+<input type="hidden" name="id" value="1">
+<br>
+<input type="submit" name="submit" value="提交表单">
+<br>
+<button type="submit">提交表单</button>
+<br>
+<input type="text" name="wed" value="houdunren.com" readonly>
+<br>
+<form action="">
+	<input type="text" name="username" pattern="[A-z]{5,20}"
+	oninvalid="validate('请输入5~20位字母的用户名')">
+	<button>提交</button>
+</form>
+
+<script>
+	function validate(message) {
+		alert(message);
+	}
+</script>
+<br>
+<form action="/action_page.php">
+  <input type="radio" id="html" name="fav_language" value="HTML">
+  <label for="html">HTML</label><br>
+  <input type="radio" id="css" name="fav_language" value="CSS">
+  <label for="css">CSS</label><br>
+  <input type="radio" id="javascript" name="fav_language" value="JavaScript">
+  <label for="javascript">JavaScript</label><br><br>
+  <input type="submit" value="提交">
+</form>
+<br>
+<label for="w3review">评论 ：</label>
+
+<textarea id="w3review" name="w3review" rows="4" cols="50">
+	记录生活点点滴滴的地方
+</textarea>

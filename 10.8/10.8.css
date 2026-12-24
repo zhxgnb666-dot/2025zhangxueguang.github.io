@@ -1,0 +1,18 @@
+.external-demo {
+    color: #16a085;
+    font-weight: bold;
+}
+
+#container {
+    background: rgba(11, 235, 63, 0.5);
+}
+
+.help-block {
+    background: red;
+}
+
+span.help-block {
+    font-size: 12px;
+    color: #aaa;
+    background: none;
+}
