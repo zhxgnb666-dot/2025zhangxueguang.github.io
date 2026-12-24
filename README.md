@@ -1,6 +1,6 @@
 # hdml — vivo 官网首页静态复刻（前端课程作业）
 
-本仓库为前端课程作业，最终成果位于 [`2025-front-final-project/`](2025-front-final-project/)。项目以 [vivo 官网首页](https://www.vivo.com.cn/) 为参照，使用 HTML + CSS 完成桌面端首页静态复刻，最终页面不含 JavaScript。
+本仓库为前端课程作业，最终成果位于 [https://vivo-bdn.pages.dev)。项目以 [vivo 官网首页](https://www.vivo.com.cn/) 为参照，使用 HTML + CSS 完成桌面端首页静态复刻，最终页面不含 JavaScript。
 
 ![首屏预览](2025-front-final-project/preview-top.png)
 
