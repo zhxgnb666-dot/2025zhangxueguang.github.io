@@ -1,0 +1,26 @@
+/* ------------------------------------------------------------------
+   vivo 首页静态复刻 —— 少量补丁（不依赖 JavaScript）
+   仅覆盖 JS 才能完成的那部分行为，其余样式全部沿用官方 CSS。
+   ------------------------------------------------------------------ */
+
+/* 1. 返回顶部按钮：JS 版是 div + 事件，这里改成锚点，平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 2. 顶部导航悬浮态（原站由 JS 展开巨型菜单，这里只保留文字变色） */
+.vp-head-site-navs li > a {
+  transition: color 0.2s ease;
+}
+
+/* 3. 兜底：任何残留的入场动画初态都不该让内容发灰 / 下沉 */
+[data-animate-pc-prop],
+[data-animate-wap-prop] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* 4. 隐藏未填充 src 的懒加载占位图 */
+img.vp-head-lazyload:not([src]) {
+  visibility: hidden;
+}
